@@ -82,11 +82,11 @@ export OPENAI_API_KEY=anything
 
 ## Linux（ubuntu_x86 虚拟机）部署
 
-目标机：VirtualBox 虚拟机 `ubuntu2204-docker`（Ubuntu 22.04 x86_64，SSH 端口转发 host 2222 → guest 22），
-用户 `max`（公钥登录，免密 sudo）。以下步骤在 Windows 宿主机 Git Bash 执行。
+目标机：VirtualBox 虚拟机 `ubuntu2204-docker`（Ubuntu 22.04 x86_64，SSH 端口转发 host 2222 → guest 22）。
+以下步骤在 Windows 宿主机 Git Bash 执行，用户名/端口按自己环境替换。
 
 ```bash
-VM=max@127.0.0.1
+VM=<用户名>@127.0.0.1
 PORT=2222
 
 # 1. 传代码（tar 打包走 SSH，排除日志和缓存）
