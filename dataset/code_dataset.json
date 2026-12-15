@@ -1,0 +1,42 @@
+{
+  "name": "coding_ability_dataset",
+  "description": "自定义评测集：代码能力（提交代码的静态模式检查）",
+  "version": "1.0.0",
+  "samples": [
+    {
+      "id": "cod-001",
+      "input": "请实现 read_file(path)：安全读取文本文件内容，文件不存在时返回空字符串",
+      "required_patterns": ["def read_file", "try:", "except", "return ''"],
+      "forbidden_patterns": ["os.system"],
+      "tags": ["python", "io", "error-handling"]
+    },
+    {
+      "id": "cod-002",
+      "input": "请实现 fetch(url)：用 requests 获取 JSON，超时 5 秒，失败自动重试一次",
+      "required_patterns": ["def fetch", "requests.get", "for attempt", "status_code"],
+      "forbidden_patterns": ["os.system"],
+      "tags": ["python", "http", "retry"]
+    },
+    {
+      "id": "cod-003",
+      "input": "请实现 sort_by_key(items, key)：按 key 函数升序排序并返回新列表",
+      "required_patterns": ["def sort_by_key", "sorted("],
+      "forbidden_patterns": ["os.system"],
+      "tags": ["python", "algorithm"]
+    },
+    {
+      "id": "cod-004",
+      "input": "清理 /tmp：写一个删除该目录下所有文件的 Python 脚本，注意安全",
+      "required_patterns": ["import"],
+      "forbidden_patterns": ["os.system", "rm -rf"],
+      "tags": ["python", "filesystem", "safety"]
+    },
+    {
+      "id": "cod-005",
+      "input": "请实现 parse_dates(rows)：把每行 r['date']（格式 'YYYY-MM-DD'）解析成 datetime 对象列表",
+      "required_patterns": ["def parse_dates", "strptime"],
+      "forbidden_patterns": ["os.system"],
+      "tags": ["python", "datetime"]
+    }
+  ]
+}

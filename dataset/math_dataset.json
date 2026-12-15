@@ -1,0 +1,37 @@
+{
+  "name": "math_ability_dataset",
+  "description": "自定义评测集：数学能力（答案正确性）",
+  "version": "1.0.0",
+  "samples": [
+    {
+      "id": "mat-001",
+      "input": "计算 17 × 24 等于多少？",
+      "expected_answer": "408",
+      "tags": ["arithmetic", "multiply"]
+    },
+    {
+      "id": "mat-002",
+      "input": "一个三角形底 12 高 8，面积是多少？",
+      "expected_answer": "48",
+      "tags": ["geometry", "area"]
+    },
+    {
+      "id": "mat-003",
+      "input": "求 2^10 的值。",
+      "expected_answer": "1024",
+      "tags": ["arithmetic", "power"]
+    },
+    {
+      "id": "mat-004",
+      "input": "3/4 + 1/6 等于多少？（给出分数）",
+      "expected_answer": "11/12",
+      "tags": ["fraction", "add"]
+    },
+    {
+      "id": "mat-005",
+      "input": "从 1 加到 100 等于多少？",
+      "expected_answer": "5050",
+      "tags": ["sequence", "sum"]
+    }
+  ]
+}

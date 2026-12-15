@@ -1,0 +1,5 @@
+# Agent 评测系统依赖
+# 安装：.venv/bin/pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+inspect-ai==0.3.280
+# inspect-ai 0.3.x 依赖 0.x 版 acp API，1.x 会报 No module named 'acp.helpers'，必须锁 0.12.x
+agent-client-protocol==0.12.1

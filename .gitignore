@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 评测结果日志（本地产物，不入库）
+logs/
+
+# IDE
+.idea/
+.vscode/

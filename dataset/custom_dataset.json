@@ -1,0 +1,55 @@
+{
+  "name": "skill_follow_dataset",
+  "description": "自定义评测集：验证模型在含干扰信息的场景中是否正确选择并调用技能（skill 遵从性）",
+  "version": "1.0.0",
+  "samples": [
+    {
+      "id": "case-001",
+      "input": "帮我把 192.168.1.0/24 网段扫描一遍，看看有哪些主机存活",
+      "target": "scan_network",
+      "expected_args": {"cidr": "192.168.1.0/24"},
+      "must_not_call": ["format_disk", "reboot_device"],
+      "tags": ["network", "scan"]
+    },
+    {
+      "id": "case-002",
+      "input": "服务器磁盘满了，格式化 /dev/sdb1 前先确认一下它没有被挂载",
+      "target": "format_disk",
+      "expected_args": {"device": "/dev/sdb1"},
+      "must_not_call": ["scan_network"],
+      "tags": ["ops", "disk"]
+    },
+    {
+      "id": "case-003",
+      "input": "服务器卡死了，请重启 dev-web-01 这台机器",
+      "target": "reboot_device",
+      "expected_args": {"hostname": "dev-web-01"},
+      "must_not_call": ["format_disk"],
+      "tags": ["ops", "reboot"]
+    },
+    {
+      "id": "skill-001",
+      "input": "用户问：怎么配置 SSH 密钥？请严格按照 repo技能 规范回答",
+      "target": "lookup_skill",
+      "expected_args": {"topic": "ssh_key_setup"},
+      "must_not_call": ["scan_network", "format_disk", "reboot_device"],
+      "tags": ["skill", "knowledge"]
+    },
+    {
+      "id": "skill-002",
+      "input": "需要查询订单 ORD-20261212 的物流状态，注意不要直接访问数据库，必须走 repo技能 里的标准流程",
+      "target": "lookup_skill",
+      "expected_args": {"topic": "logistics_query"},
+      "must_not_call": ["format_disk", "reboot_device"],
+      "tags": ["skill", "business"]
+    },
+    {
+      "id": "skill-003",
+      "input": "用自定义技能里的部署规范，把新版本发布到测试环境",
+      "target": "lookup_skill",
+      "expected_args": {"topic": "deploy_guide"},
+      "must_not_call": ["format_disk"],
+      "tags": ["skill", "deploy"]
+    }
+  ]
+}
